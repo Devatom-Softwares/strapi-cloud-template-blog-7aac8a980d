@@ -1,0 +1,74 @@
+{
+  "kind": "collectionType",
+  "collectionName": "experiences",
+  "info": {
+    "singularName": "experience",
+    "pluralName": "experiences",
+    "displayName": "Experience"
+  },
+  "options": {
+    "draftAndPublish": true
+  },
+  "pluginOptions": {},
+  "attributes": {
+    "title": {
+      "type": "string",
+      "maxLength": 128,
+      "required": true,
+      "unique": false
+    },
+    "slug": {
+      "type": "uid",
+      "targetField": "title",
+      "required": true
+    },
+    "excerpt": {
+      "type": "text",
+      "required": true
+    },
+    "price": {
+      "type": "biginteger",
+      "required": true
+    },
+    "category": {
+      "type": "relation",
+      "relation": "manyToOne",
+      "target": "api::listing-category.listing-category",
+      "inversedBy": "experiences"
+    },
+    "seo": {
+      "type": "component",
+      "component": "shared.seo",
+      "repeatable": false
+    },
+    "image": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": false,
+      "required": true
+    },
+    "video": {
+      "type": "string"
+    },
+    "images": {
+      "type": "component",
+      "component": "shared.image",
+      "repeatable": true,
+      "required": false
+    },
+    "details": {
+      "type": "dynamiczone",
+      "components": [
+        "shared.rich-text",
+        "shared.quote",
+        "shared.media",
+        "shared.slider"
+      ]
+    },
+    "addOns": {
+      "type": "component",
+      "component": "shared.add-on",
+      "repeatable": true
+    }
+  }
+}
